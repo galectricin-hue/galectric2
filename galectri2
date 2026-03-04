@@ -1,0 +1,1121 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Galectric | Electrificaciones, Redes y Sistemas</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Rajdhani:wght@300;500;700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary-red: #e63946;
+            --dark-bg: #0a0a0a;
+            --electric-blue: #00d4ff;
+            --warning-yellow: #ffd60a;
+            --text-light: #f1faee;
+            --gray-dark: #1d1d1d;
+        }
+
+        body {
+            font-family: 'Rajdhani', sans-serif;
+            background: var(--dark-bg);
+            color: var(--text-light);
+            overflow-x: hidden;
+        }
+
+        /* Electric Background Animation */
+        .electric-bg {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+            background: radial-gradient(ellipse at center, #1a1a2e 0%, #0a0a0a 100%);
+        }
+
+        .electric-bg::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: 
+                linear-gradient(90deg, transparent 50%, rgba(0, 212, 255, 0.03) 50%),
+                linear-gradient(transparent 50%, rgba(230, 57, 70, 0.03) 50%);
+            background-size: 100px 100px;
+            animation: gridMove 20s linear infinite;
+        }
+
+        @keyframes gridMove {
+            0% { transform: translate(0, 0); }
+            100% { transform: translate(100px, 100px); }
+        }
+
+        /* Navigation */
+        nav {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            padding: 1rem 5%;
+            background: rgba(10, 10, 10, 0.95);
+            backdrop-filter: blur(10px);
+            z-index: 1000;
+            border-bottom: 2px solid var(--primary-red);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            font-family: 'Orbitron', sans-serif;
+            font-size: 1.8rem;
+            font-weight: 900;
+            color: var(--primary-red);
+            text-decoration: none;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+        }
+
+        .logo-icon {
+            width: 50px;
+            height: 50px;
+            background: var(--primary-red);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .logo-icon::before {
+            content: '⚡';
+            font-size: 2rem;
+            color: white;
+            animation: pulse 2s infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); opacity: 1; }
+            50% { transform: scale(1.2); opacity: 0.8; }
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 2rem;
+            list-style: none;
+        }
+
+        .nav-links a {
+            color: var(--text-light);
+            text-decoration: none;
+            font-weight: 500;
+            font-size: 1.1rem;
+            position: relative;
+            transition: color 0.3s;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: var(--electric-blue);
+            transition: width 0.3s;
+        }
+
+        .nav-links a:hover {
+            color: var(--electric-blue);
+        }
+
+        .nav-links a:hover::after {
+            width: 100%;
+        }
+
+        .emergency-btn {
+            background: var(--primary-red);
+            color: white;
+            padding: 0.8rem 1.5rem;
+            border-radius: 5px;
+            text-decoration: none;
+            font-weight: 700;
+            animation: emergencyPulse 2s infinite;
+            border: 2px solid transparent;
+            transition: all 0.3s;
+        }
+
+        @keyframes emergencyPulse {
+            0%, 100% { box-shadow: 0 0 0 0 rgba(230, 57, 70, 0.7); }
+            50% { box-shadow: 0 0 0 10px rgba(230, 57, 70, 0); }
+        }
+
+        .emergency-btn:hover {
+            background: transparent;
+            border-color: var(--primary-red);
+            transform: scale(1.05);
+        }
+
+        /* Hero Section */
+        .hero {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            padding: 120px 5% 80px;
+            overflow: hidden;
+        }
+
+        .hero-content {
+            text-align: center;
+            z-index: 2;
+            max-width: 900px;
+        }
+
+        .hero-badge {
+            display: inline-block;
+            background: rgba(230, 57, 70, 0.2);
+            border: 1px solid var(--primary-red);
+            padding: 0.5rem 1.5rem;
+            border-radius: 50px;
+            color: var(--primary-red);
+            font-weight: 700;
+            margin-bottom: 2rem;
+            text-transform: uppercase;
+            letter-spacing: 3px;
+            animation: glow 3s ease-in-out infinite alternate;
+        }
+
+        @keyframes glow {
+            from { box-shadow: 0 0 10px rgba(230, 57, 70, 0.5); }
+            to { box-shadow: 0 0 30px rgba(230, 57, 70, 0.8); }
+        }
+
+        .hero h1 {
+            font-family: 'Orbitron', sans-serif;
+            font-size: clamp(2.5rem, 8vw, 5rem);
+            font-weight: 900;
+            line-height: 1.1;
+            margin-bottom: 1.5rem;
+            text-transform: uppercase;
+            background: linear-gradient(135deg, #fff 0%, var(--electric-blue) 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .hero h1 span {
+            color: var(--primary-red);
+            -webkit-text-fill-color: var(--primary-red);
+            display: block;
+        }
+
+        .hero-subtitle {
+            font-size: 1.5rem;
+            color: #aaa;
+            margin-bottom: 3rem;
+            font-weight: 300;
+        }
+
+        .hero-cta {
+            display: flex;
+            gap: 1.5rem;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        .btn-primary {
+            background: var(--primary-red);
+            color: white;
+            padding: 1.2rem 2.5rem;
+            border-radius: 5px;
+            text-decoration: none;
+            font-weight: 700;
+            font-size: 1.1rem;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            transition: all 0.3s;
+            border: 2px solid var(--primary-red);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .btn-primary::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.3), transparent);
+            transition: left 0.5s;
+        }
+
+        .btn-primary:hover::before {
+            left: 100%;
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 30px rgba(230, 57, 70, 0.4);
+        }
+
+        .btn-secondary {
+            background: transparent;
+            color: var(--electric-blue);
+            padding: 1.2rem 2.5rem;
+            border-radius: 5px;
+            text-decoration: none;
+            font-weight: 700;
+            font-size: 1.1rem;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            border: 2px solid var(--electric-blue);
+            transition: all 0.3s;
+        }
+
+        .btn-secondary:hover {
+            background: var(--electric-blue);
+            color: var(--dark-bg);
+            transform: translateY(-3px);
+            box-shadow: 0 10px 30px rgba(0, 212, 255, 0.3);
+        }
+
+        /* Electric Lines Decoration */
+        .electric-lines {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            top: 0;
+            left: 0;
+            pointer-events: none;
+            overflow: hidden;
+        }
+
+        .bolt {
+            position: absolute;
+            width: 2px;
+            height: 100px;
+            background: linear-gradient(to bottom, transparent, var(--electric-blue), transparent);
+            opacity: 0.3;
+            animation: strike 3s infinite;
+        }
+
+        .bolt:nth-child(1) { left: 10%; animation-delay: 0s; }
+        .bolt:nth-child(2) { left: 30%; animation-delay: 0.5s; height: 150px; }
+        .bolt:nth-child(3) { left: 70%; animation-delay: 1s; }
+        .bolt:nth-child(4) { left: 90%; animation-delay: 1.5s; height: 200px; }
+
+        @keyframes strike {
+            0%, 100% { opacity: 0; transform: translateY(-100%); }
+            50% { opacity: 0.5; transform: translateY(100vh); }
+        }
+
+        /* Services Section */
+        .services {
+            padding: 100px 5%;
+            background: var(--gray-dark);
+            position: relative;
+        }
+
+        .section-header {
+            text-align: center;
+            margin-bottom: 4rem;
+        }
+
+        .section-header h2 {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 2.5rem;
+            color: var(--text-light);
+            margin-bottom: 1rem;
+            text-transform: uppercase;
+        }
+
+        .section-header p {
+            color: #888;
+            font-size: 1.2rem;
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .service-card {
+            background: linear-gradient(135deg, #1a1a1a 0%, #2d2d2d 100%);
+            border: 1px solid #333;
+            border-radius: 15px;
+            padding: 2.5rem;
+            transition: all 0.4s;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .service-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 4px;
+            background: linear-gradient(90deg, var(--primary-red), var(--electric-blue));
+            transform: scaleX(0);
+            transition: transform 0.4s;
+        }
+
+        .service-card:hover::before {
+            transform: scaleX(1);
+        }
+
+        .service-card:hover {
+            transform: translateY(-10px);
+            border-color: var(--electric-blue);
+            box-shadow: 0 20px 40px rgba(0, 212, 255, 0.1);
+        }
+
+        .service-icon {
+            font-size: 3rem;
+            margin-bottom: 1.5rem;
+            display: inline-block;
+            animation: float 3s ease-in-out infinite;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-10px); }
+        }
+
+        .service-card h3 {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 1.3rem;
+            color: var(--electric-blue);
+            margin-bottom: 1rem;
+            text-transform: uppercase;
+        }
+
+        .service-card p {
+            color: #aaa;
+            line-height: 1.6;
+            margin-bottom: 1.5rem;
+        }
+
+        .service-list {
+            list-style: none;
+            color: #ddd;
+        }
+
+        .service-list li {
+            padding: 0.5rem 0;
+            padding-left: 1.5rem;
+            position: relative;
+        }
+
+        .service-list li::before {
+            content: '⚡';
+            position: absolute;
+            left: 0;
+            color: var(--warning-yellow);
+        }
+
+        /* Emergency Banner */
+        .emergency-banner {
+            background: linear-gradient(135deg, var(--primary-red) 0%, #c1121f 100%);
+            padding: 4rem 5%;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .emergency-banner::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: repeating-linear-gradient(
+                45deg,
+                transparent,
+                transparent 10px,
+                rgba(255,255,255,0.05) 10px,
+                rgba(255,255,255,0.05) 20px
+            );
+            animation: slide 20s linear infinite;
+        }
+
+        @keyframes slide {
+            0% { transform: translate(0, 0); }
+            100% { transform: translate(50px, 50px); }
+        }
+
+        .emergency-content {
+            position: relative;
+            z-index: 2;
+        }
+
+        .emergency-banner h2 {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+            text-transform: uppercase;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+        }
+
+        .emergency-banner .phone {
+            font-size: 3rem;
+            font-weight: 900;
+            color: white;
+            text-decoration: none;
+            display: inline-block;
+            margin: 1rem 0;
+            transition: transform 0.3s;
+            text-shadow: 0 0 20px rgba(255,255,255,0.5);
+        }
+
+        .emergency-banner .phone:hover {
+            transform: scale(1.1);
+        }
+
+        /* Equipment Section */
+        .equipment {
+            padding: 100px 5%;
+            background: var(--dark-bg);
+        }
+
+        .equipment-showcase {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 3rem;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .equipment-item {
+            position: relative;
+            border-radius: 20px;
+            overflow: hidden;
+            height: 400px;
+            background: linear-gradient(135deg, #1a1a2e, #16213e);
+            border: 1px solid #333;
+            transition: all 0.4s;
+        }
+
+        .equipment-item:hover {
+            transform: scale(1.02);
+            border-color: var(--electric-blue);
+        }
+
+        .equipment-visual {
+            height: 60%;
+            background: linear-gradient(135deg, #0f0f23, #1a1a3e);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 5rem;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .equipment-visual::after {
+            content: '';
+            position: absolute;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle, rgba(0,212,255,0.1) 0%, transparent 70%);
+            animation: rotate 10s linear infinite;
+        }
+
+        @keyframes rotate {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
+        }
+
+        .equipment-info {
+            padding: 2rem;
+            height: 40%;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+
+        .equipment-info h3 {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 1.5rem;
+            color: var(--electric-blue);
+            margin-bottom: 0.5rem;
+        }
+
+        .equipment-info p {
+            color: #888;
+        }
+
+        /* Stats Section */
+        .stats {
+            padding: 80px 5%;
+            background: linear-gradient(135deg, #0f0f0f 0%, #1a1a1a 100%);
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 2rem;
+            max-width: 1200px;
+            margin: 0 auto;
+            text-align: center;
+        }
+
+        .stat-item {
+            padding: 2rem;
+        }
+
+        .stat-number {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 3.5rem;
+            font-weight: 900;
+            color: var(--primary-red);
+            display: block;
+            margin-bottom: 0.5rem;
+        }
+
+        .stat-label {
+            color: #888;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            font-size: 0.9rem;
+        }
+
+        /* Contact Section */
+        .contact {
+            padding: 100px 5%;
+            background: var(--gray-dark);
+        }
+
+        .contact-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 4rem;
+        }
+
+        .contact-info h3 {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 2rem;
+            margin-bottom: 2rem;
+            color: var(--electric-blue);
+        }
+
+        .contact-detail {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            margin-bottom: 1.5rem;
+            color: #ddd;
+            font-size: 1.1rem;
+        }
+
+        .contact-icon {
+            width: 50px;
+            height: 50px;
+            background: rgba(0, 212, 255, 0.1);
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            border: 1px solid var(--electric-blue);
+        }
+
+        .contact-form {
+            background: #1a1a1a;
+            padding: 3rem;
+            border-radius: 20px;
+            border: 1px solid #333;
+        }
+
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 0.5rem;
+            color: var(--electric-blue);
+            text-transform: uppercase;
+            font-size: 0.9rem;
+            letter-spacing: 1px;
+        }
+
+        .form-group input,
+        .form-group textarea,
+        .form-group select {
+            width: 100%;
+            padding: 1rem;
+            background: #0a0a0a;
+            border: 1px solid #333;
+            border-radius: 8px;
+            color: white;
+            font-family: 'Rajdhani', sans-serif;
+            font-size: 1rem;
+            transition: all 0.3s;
+        }
+
+        .form-group input:focus,
+        .form-group textarea:focus,
+        .form-group select:focus {
+            outline: none;
+            border-color: var(--electric-blue);
+            box-shadow: 0 0 10px rgba(0, 212, 255, 0.2);
+        }
+
+        .submit-btn {
+            width: 100%;
+            padding: 1.2rem;
+            background: var(--primary-red);
+            color: white;
+            border: none;
+            border-radius: 8px;
+            font-family: 'Orbitron', sans-serif;
+            font-size: 1.1rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            cursor: pointer;
+            transition: all 0.3s;
+            letter-spacing: 2px;
+        }
+
+        .submit-btn:hover {
+            background: #ff1f2e;
+            transform: translateY(-2px);
+            box-shadow: 0 10px 30px rgba(230, 57, 70, 0.4);
+        }
+
+        /* Footer */
+        footer {
+            background: #050505;
+            padding: 3rem 5%;
+            text-align: center;
+            border-top: 1px solid #333;
+        }
+
+        .footer-logo {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 2rem;
+            color: var(--primary-red);
+            margin-bottom: 1rem;
+        }
+
+        .footer-text {
+            color: #666;
+            margin-bottom: 2rem;
+        }
+
+        .social-links {
+            display: flex;
+            justify-content: center;
+            gap: 2rem;
+            margin-bottom: 2rem;
+        }
+
+        .social-links a {
+            width: 50px;
+            height: 50px;
+            background: #1a1a1a;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--electric-blue);
+            text-decoration: none;
+            font-size: 1.5rem;
+            transition: all 0.3s;
+            border: 1px solid #333;
+        }
+
+        .social-links a:hover {
+            background: var(--electric-blue);
+            color: var(--dark-bg);
+            transform: translateY(-5px);
+            box-shadow: 0 10px 20px rgba(0, 212, 255, 0.3);
+        }
+
+        .copyright {
+            color: #444;
+            font-size: 0.9rem;
+        }
+
+        /* Mobile Menu */
+        .mobile-menu-btn {
+            display: none;
+            background: none;
+            border: none;
+            color: white;
+            font-size: 2rem;
+            cursor: pointer;
+        }
+
+        /* Responsive */
+        @media (max-width: 968px) {
+            .nav-links {
+                display: none;
+            }
+            
+            .mobile-menu-btn {
+                display: block;
+            }
+            
+            .contact-container {
+                grid-template-columns: 1fr;
+            }
+            
+            .hero-cta {
+                flex-direction: column;
+                align-items: center;
+            }
+            
+            .btn-primary, .btn-secondary {
+                width: 100%;
+                max-width: 300px;
+                text-align: center;
+            }
+        }
+
+        /* Scroll Animation */
+        .fade-in {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 0.8s;
+        }
+
+        .fade-in.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    </style>
+</head>
+<body>
+    <div class="electric-bg"></div>
+    
+    <nav>
+        <a href="#" class="logo">
+            <div class="logo-icon"></div>
+            Galectric
+        </a>
+        <ul class="nav-links">
+            <li><a href="#inicio">Inicio</a></li>
+            <li><a href="#servicios">Servicios</a></li>
+            <li><a href="#equipos">Equipos</a></li>
+            <li><a href="#contacto">Contacto</a></li>
+        </ul>
+        <a href="tel:4641043738" class="emergency-btn">🚨 Emergencia</a>
+        <button class="mobile-menu-btn">☰</button>
+    </nav>
+
+    <section class="hero" id="inicio">
+        <div class="electric-lines">
+            <div class="bolt"></div>
+            <div class="bolt"></div>
+            <div class="bolt"></div>
+            <div class="bolt"></div>
+        </div>
+        <div class="hero-content">
+            <div class="hero-badge">⚡ Especialistas en Alta Tensión</div>
+            <h1>Soluciones Eléctricas <span>Industriales</span></h1>
+            <p class="hero-subtitle">Electrificaciones, Redes y Sistemas de Emergencia. Servicio profesional 24/7 para los sectores residencial, comercial e industrial.</p>
+            <div class="hero-cta">
+                <a href="tel:4641043738" class="btn-primary">Llamar Ahora</a>
+                <a href="#servicios" class="btn-secondary">Ver Servicios</a>
+            </div>
+        </div>
+    </section>
+
+    <section class="services" id="servicios">
+        <div class="section-header fade-in">
+            <h2>Nuestros Servicios</h2>
+            <p>Soluciones integrales con personal certificado y equipos de última generación</p>
+        </div>
+        <div class="services-grid">
+            <div class="service-card fade-in">
+                <div class="service-icon">🏭</div>
+                <h3>Plantas de Emergencia</h3>
+                <p>Instalación, venta y mantenimiento de generadores eléctricos para garantizar continuidad operativa.</p>
+                <ul class="service-list">
+                    <li>Generadores diesel y gas</li>
+                    <li>Módulos de transferencia automática</li>
+                    <li>Mantenimiento preventivo</li>
+                    <li>Arranque automático</li>
+                </ul>
+            </div>
+            <div class="service-card fade-in">
+                <div class="service-icon">⚡</div>
+                <h3>Instalaciones Eléctricas</h3>
+                <p>Diseño e implementación de sistemas eléctricos para todo tipo de infraestructura.</p>
+                <ul class="service-list">
+                    <li>Instalaciones residenciales</li>
+                    <li>Sistemas comerciales</li>
+                    <li>Proyectos industriales</li>
+                    <li>Tableros de distribución</li>
+                </ul>
+            </div>
+            <div class="service-card fade-in">
+                <div class="service-icon">🔧</div>
+                <h3>Mantenimiento & Reparación</h3>
+                <p>Servicio técnico especializado con respuesta inmediata para fallas eléctricas.</p>
+                <ul class="service-list">
+                    <li>Diagnóstico de fallas</li>
+                    <li>Reparación de equipos</li>
+                    <li>Mantenimiento correctivo</li>
+                    <li>Sustitución de componentes</li>
+                </ul>
+            </div>
+            <div class="service-card fade-in">
+                <div class="service-icon">🚁</div>
+                <h3>Líneas Aéreas</h3>
+                <p>Trabajos en altura con personal certificado y equipos de seguridad homologados.</p>
+                <ul class="service-list">
+                    <li>Instalación de redes aéreas</li>
+                    <li>Mantenimiento de postes</li>
+                    <li>Transformadores</li>
+                    <li>Seguridad industrial</li>
+                </ul>
+            </div>
+            <div class="service-card fade-in">
+                <div class="service-icon">🎛️</div>
+                <h3>Control y Automatización</h3>
+                <p>Sistemas inteligentes de control para optimización energética y monitoreo remoto.</p>
+                <ul class="service-list">
+                    <li>Controladores ComAp</li>
+                    <li>Transferencias automáticas</li>
+                    <li>Monitoreo remoto</li>
+                    <li>Automatización industrial</li>
+                </ul>
+            </div>
+            <div class="service-card fade-in">
+                <div class="service-icon">🚛</div>
+                <h3>Equipos de Izaje</h3>
+                <p>Grúas articuladas y equipos especializados para maniobras pesadas y transporte.</p>
+                <ul class="service-list">
+                    <li>Grúas articuladas</li>
+                    <li>Transporte de equipos</li>
+                    <li>Maniobras industriales</li>
+                    <li>Personal certificado</li>
+                </ul>
+            </div>
+        </div>
+    </section>
+
+    <section class="emergency-banner">
+        <div class="emergency-content">
+            <h2>🚨 ¿Fallas Eléctricas? ¡No Te La Juegues!</h2>
+            <p style="font-size: 1.3rem; margin-bottom: 1rem;">Atención de emergencias 24 horas, 7 días a la semana</p>
+            <a href="tel:4641043738" class="phone">464 104 3738</a>
+            <p style="margin-top: 1rem; opacity: 0.9;">Electricistas profesionales certificados • Respuesta inmediata</p>
+        </div>
+    </section>
+
+    <section class="equipment" id="equipos">
+        <div class="section-header fade-in">
+            <h2>Equipos Profesionales</h2>
+            <p>Tecnología de punta para garantizar la mejor solución</p>
+        </div>
+        <div class="equipment-showcase">
+            <div class="equipment-item fade-in">
+                <div class="equipment-visual">⚡</div>
+                <div class="equipment-info">
+                    <h3>Plantas de Emergencia</h3>
+                    <p>Equipos diesel de alta potencia con arranque automático y monitoreo inteligente para continuidad operativa garantizada.</p>
+                </div>
+            </div>
+            <div class="equipment-item fade-in">
+                <div class="equipment-visual">🎛️</div>
+                <div class="equipment-info">
+                    <h3>Módulos de Transferencia</h3>
+                    <p>Controladores InteliLite y ComAp para conmutación automática entre suministro principal y emergencia.</p>
+                </div>
+            </div>
+            <div class="equipment-item fade-in">
+                <div class="equipment-visual">🚛</div>
+                <div class="equipment-info">
+                    <h3>Grúas Articuladas</h3>
+                    <p>Equipos tipo grúa para traslados y maniobras pesadas con operadores certificados y seguros.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="stats">
+        <div class="stat-item fade-in">
+            <span class="stat-number" data-target="15">0</span>
+            <span class="stat-label">Años de Experiencia</span>
+        </div>
+        <div class="stat-item fade-in">
+            <span class="stat-number" data-target="500">0</span>
+            <span class="stat-label">Proyectos Completados</span>
+        </div>
+        <div class="stat-item fade-in">
+            <span class="stat-number" data-target="24">0</span>
+            <span class="stat-label">Horas de Servicio</span>
+        </div>
+        <div class="stat-item fade-in">
+            <span class="stat-number" data-target="100">0</span>
+            <span class="stat-label%">Clientes Satisfechos</span>
+        </div>
+    </section>
+
+    <section class="contact" id="contacto">
+        <div class="section-header fade-in">
+            <h2>Contacto Profesional</h2>
+            <p>Solicita tu cotización o servicio de emergencia</p>
+        </div>
+        <div class="contact-container">
+            <div class="contact-info fade-in">
+                <h3>Información de Contacto</h3>
+                <div class="contact-detail">
+                    <div class="contact-icon">📞</div>
+                    <div>
+                        <strong>Teléfono</strong><br>
+                        <a href="tel:4641043738" style="color: var(--electric-blue); text-decoration: none; font-size: 1.3rem;">464 104 3738</a>
+                    </div>
+                </div>
+                <div class="contact-detail">
+                    <div class="contact-icon">✉️</div>
+                    <div>
+                        <strong>Email</strong><br>
+                        contacto@galectric.com
+                    </div>
+                </div>
+                <div class="contact-detail">
+                    <div class="contact-icon">📍</div>
+                    <div>
+                        <strong>Cobertura</strong><br>
+                        Servicio en toda la República Mexicana
+                    </div>
+                </div>
+                <div class="contact-detail">
+                    <div class="contact-icon">⏰</div>
+                    <div>
+                        <strong>Horario</strong><br>
+                        24/7 - Emergencias todos los días
+                    </div>
+                </div>
+            </div>
+            <form class="contact-form fade-in" onsubmit="event.preventDefault(); alert('Mensaje enviado. Nos pondremos en contacto contigo pronto.');">
+                <div class="form-group">
+                    <label>Nombre Completo</label>
+                    <input type="text" placeholder="Tu nombre" required>
+                </div>
+                <div class="form-group">
+                    <label>Teléfono</label>
+                    <input type="tel" placeholder="Tu número de contacto" required>
+                </div>
+                <div class="form-group">
+                    <label>Tipo de Servicio</label>
+                    <select required>
+                        <option value="">Selecciona una opción</option>
+                        <option value="emergencia">Emergencia Eléctrica</option>
+                        <option value="instalacion">Instalación Nueva</option>
+                        <option value="mantenimiento">Mantenimiento</option>
+                        <option value="planta">Planta de Emergencia</option>
+                        <option value="cotizacion">Cotización General</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label>Mensaje</label>
+                    <textarea rows="4" placeholder="Describe tu necesidad..." required></textarea>
+                </div>
+                <button type="submit" class="submit-btn">Enviar Solicitud</button>
+            </form>
+        </div>
+    </section>
+
+    <footer>
+        <div class="footer-logo">⚡ GALECTRIC</div>
+        <p class="footer-text">Electrificaciones, Redes y Sistemas</p>
+        <div class="social-links">
+            <a href="#">📘</a>
+            <a href="#">📸</a>
+            <a href="#">💼</a>
+            <a href="#">📱</a>
+        </div>
+        <p class="copyright">© 2024 Galectric Electrificaciones. Todos los derechos reservados.<br>
+        Personal certificado • Equipos profesionales • Garantía de calidad</p>
+    </footer>
+
+    <script>
+        // Scroll Animation
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: "0px 0px -50px 0px"
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('.fade-in').forEach(el => observer.observe(el));
+
+        // Counter Animation
+        const counterObserver = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    const target = parseInt(entry.target.getAttribute('data-target'));
+                    const duration = 2000;
+                    const step = target / (duration / 16);
+                    let current = 0;
+                    
+                    const timer = setInterval(() => {
+                        current += step;
+                        if (current >= target) {
+                            entry.target.textContent = target + (entry.target.parentElement.textContent.includes('%') ? '%' : '+');
+                            clearInterval(timer);
+                        } else {
+                            entry.target.textContent = Math.floor(current);
+                        }
+                    }, 16);
+                    
+                    counterObserver.unobserve(entry.target);
+                }
+            });
+        }, { threshold: 0.5 });
+
+        document.querySelectorAll('.stat-number').forEach(el => counterObserver.observe(el));
+
+        // Smooth Scroll
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                }
+            });
+        });
+
+        // Mobile Menu Toggle
+        document.querySelector('.mobile-menu-btn').addEventListener('click', () => {
+            alert('Menú móvil activado');
+        });
+    </script>
+</body>
+</html>
